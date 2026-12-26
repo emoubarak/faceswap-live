@@ -1,8 +1,10 @@
-# deepfake-live
+# faceswap-live
 
-Live webcam face swap for people whose camera and GPU are in two Linux machines: the camera machine (a laptop)
-streams to a machine with an NVIDIA card, and the swapped video comes back to it (OBS or ffplay). No sudo, no
-v4l2loopback. Engine: [FaceFusion](https://github.com/facefusion/facefusion), its files unmodified.
+Live webcam face swap built for creators who want to record face-cam videos or stream online without showing their
+real face (using a generated persona or avatar), or just for fun. Designed for setups where the camera and GPU are in
+two Linux machines: the camera machine (a laptop) streams to a machine with an NVIDIA card, and the swapped video comes
+back to it (OBS or ffplay). No sudo, no v4l2loopback. Engine: [FaceFusion](https://github.com/facefusion/facefusion),
+its files unmodified.
 
 ```
 camera machine: C920 --H.264 (NUT) over TCP--> GPU machine:5101 (bridge.py + FaceFusion) --H.264 over UDP--> camera machine:6000
@@ -24,7 +26,7 @@ camera machine: C920 --H.264 (NUT) over TCP--> GPU machine:5101 (bridge.py + Fac
 ## Install
 
 ```bash
-git clone https://github.com/emoubarak/deepfake-live.git
+git clone https://github.com/emoubarak/faceswap-live.git
 ```
 
 Clone it on the GPU machine, next to a working FaceFusion install. The camera machine needs a copy of `send-cam.sh`.
