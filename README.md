@@ -1,10 +1,25 @@
+<div align="center">
+
 # faceswap-live
 
-Live webcam face swap built for creators who want to record face-cam videos or stream online without showing their
-real face (using a generated persona or avatar), or just for fun. Designed for setups where the camera and GPU are in
-two Linux machines: the camera machine (a laptop) streams to a machine with an NVIDIA card, and the swapped video comes
-back to it (OBS or ffplay). No sudo, no v4l2loopback. Engine: [FaceFusion](https://github.com/facefusion/facefusion),
-its files unmodified.
+**Low-latency live webcam face swap over LAN/Tailscale for anonymous face-cam videos, streams, or fun: 30 fps, ~160 ms latency, no `v4l2loopback`, no `sudo`.**
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-3a9bff)](LICENSE)
+![30 fps · ~160 ms](https://img.shields.io/badge/performance-30%20fps%20%C2%B7%20~160%20ms-30d158)
+![Engine: FaceFusion](https://img.shields.io/badge/engine-FaceFusion%20%2B%20TensorRT-7c5cff)
+
+<p>
+  <a href="#install">Quick Start</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#measurements-rtx-3080-20-gb-c920-1280x720-hyperswap_1c_256-weight-10">Benchmarks</a> ·
+  <a href="#animated-photo-mode-liveportrait-facefusions-models">LivePortrait Mode</a>
+</p>
+
+</div>
+
+---
+
+Built for creators who want to record face-cam videos or stream online without showing their real face (using a generated persona or avatar), or just for fun. Your laptop streams its webcam to a remote Linux machine with an NVIDIA GPU, and receives the swapped video back for OBS or `ffplay`. Engine: [FaceFusion](https://github.com/facefusion/facefusion), unmodified.
 
 ```
 camera machine: C920 --H.264 (NUT) over TCP--> GPU machine:5101 (bridge.py + FaceFusion) --H.264 over UDP--> camera machine:6000
