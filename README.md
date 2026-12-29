@@ -41,7 +41,7 @@ camera machine: C920 --H.264 (NUT) over TCP--> GPU machine:5101 (bridge.py + Fac
 ## Install
 
 ```bash
-git clone https://github.com/emoubarak/faceswap-live.git
+git clone https://github.com/mahdidaemon/faceswap-live.git
 ```
 
 Clone it on the GPU machine, next to a working FaceFusion install. The camera machine needs a copy of `send-cam.sh`.
